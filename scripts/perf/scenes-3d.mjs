@@ -34,6 +34,8 @@ export const SCENES = {
   replay: { path: '/lessons/topic-06/', hash: 'scene-tips', scene: 'navigation-replay', index: 1, steps: [{ button: 'דילוג על ההדרכה', optional: true }], drag: true },
   'terrain-nav': { path: '/lessons/topic-06/', hash: 'scene-combatnav', scene: 'terrain-nav', index: 0, drag: true, cycle: 'scene-recap' },
   'dead-reckoning': { path: '/lessons/topic-06/', hash: 'scene-combatnav', scene: 'dead-reckoning', index: 1, drag: true },
+  // hidden lab: the code-built version of topic-02's onboarding layers video
+  'layers-build': { path: '/lab/k7q4m2x9/', hash: '', scene: 'layers-build', index: 0, drag: false },
   drive: { path: '/lab/trafficability-drive/', hash: '', scene: 'drive', index: 0, steps: [{ button: 'התחל נהיגה' }], drag: false },
   // not mounted anywhere: topic-01 shows a video in its place (kept as code)
   'terrain-canvas': { scene: 'terrain-canvas', skip: 'not mounted (topic-01 replaced it with TerrainVideo)' },

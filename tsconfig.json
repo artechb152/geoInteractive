@@ -40,7 +40,8 @@
     ".next-slopes/types/**/*.ts",
     ".next-t11/types/**/*.ts",
     ".next/types/**/*.ts",
-    "next-env.d.ts"
+    "next-env.d.ts",
+    ".next-layerslab/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

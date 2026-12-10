@@ -1,21 +1,14 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SceneHeader } from './SceneHeader';
 import { LessonViewportFit } from '@/components/lesson/LessonViewportFit';
 import { Icon, type IconName } from '@/components/Icon';
 import { cn } from '@/lib/utils';
+import { LayersStage } from '@/components/lab/layers-build/LayersStage';
 
 export type LayerId = 'base' | 'roads' | 'buildings' | 'borders' | 'ops';
-
-// Split out via next/dynamic so the frame-player (and its canvas/preload
-// logic) doesn't end up in the initial bundle for the rest of the lesson —
-// same reasoning as topic-01/OnboardingScene.tsx.
-const SceneOnboardingFramePlayer = dynamic(() => import('./SceneOnboardingFramePlayer'), {
-  loading: () => <MapStageLoading />,
-});
 
 type Layer = {
   id: LayerId;
@@ -217,28 +210,15 @@ export function OnboardingScene() {
             })}
           </div>
 
-          {/* Visualization — WebP frame-sequence player, same technology as
-              topic-01/SceneOnboardingFramePlayer.tsx. min-h is only a floor;
-              the canvas cover-fits whatever box it's given. */}
-          <div className="rounded-xl bg-bg-accent relative overflow-hidden min-h-[280px] [&_canvas]:!w-full [&_canvas]:!h-full">
-            <SceneOnboardingFramePlayer targetState={LAYERS[activeIndex].id} />
+          {/* The map: drawn live in code (the lab's LayersStage), no video frames. */}
+          <div className="rounded-xl relative overflow-hidden min-h-[280px]">
+            <LayersStage step={activeIndex} />
           </div>
         </div>
       </LessonViewportFit>
 
       {/* The practical-examples panel moved to PracticalMeaningScene (before recap). */}
     </section>
-  );
-}
-
-function MapStageLoading() {
-  return (
-    <div className="w-full h-full min-h-[280px] flex items-center justify-center">
-      <div className="flex items-center gap-2 text-fg-muted text-sm font-display">
-        <span className="size-2 rounded-full bg-brand-dark animate-pulse" />
-        <span>טוען...</span>
-      </div>
-    </div>
   );
 }
 
