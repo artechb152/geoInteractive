@@ -16,7 +16,7 @@ import { Menu, X } from 'lucide-react';
 const NAV_LINKS: { href: string; label: string }[] = [
   { href: '/', label: 'בית' },
   { href: '/#syllabus', label: 'תכנית הלימודים' },
-  { href: '/#prototypes', label: 'פרוטוטייפים' },
+  { href: '/prototypes/', label: 'פרוטוטייפים' },
   { href: '/recap-demos', label: 'תרגול חוזר' },
   { href: '/archive/', label: 'ארכיון' },
 ];
