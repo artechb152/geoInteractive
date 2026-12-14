@@ -41,8 +41,20 @@ export const PRT_PROTOTYPES: PrtPrototype[] = [
     description:
       'מודול לימוד אינטראקטיבי על שלוש רמות המלחמה והקשר המרחבי. שני מצבים: פירמידה תלת־ממדית שמסתובבת ושכל שכבה בה לחיצה (עם פאנל פרטים ובדיקת הבנה), ומפת אימון עם שלוש רמות זום, סמנים לחיצים ובוחן תרחישים.',
   },
+  {
+    id: 'valley-crossing-3d',
+    title: 'סימולטור ניתוח שטח — מעבר גיא',
+    tagline: 'תרחיש מודרך: קרקע גבוהה, תצפית אויב, צוואר בקבוק וגשר',
+    description:
+      'תרחיש מודרך בסביבה תלת־ממדית: בוחרים את המסלול הטוב ביותר לכוח ידידותי להגיע לכפר היעד, תוך התחשבות בקרקע גבוהה, בתצפית אויב, בצוואר בקבוק ובגשר שבמעבר הגיא.',
+  },
 ];
 
 export function getPrototype(id: string): PrtPrototype | undefined {
   return PRT_PROTOTYPES.find((p) => p.id === id);
 }
+
+// Keep new review-only entries private until explicitly listed here.
+export const PUBLIC_PROTOTYPES = PRT_PROTOTYPES.filter(({ id }) =>
+  ['terrain-3d', 'terrain-overlay', 'pyramid-3-levels', 'valley-crossing-3d'].includes(id),
+);
