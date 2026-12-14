@@ -1,38 +1,6 @@
 import Link from 'next/link';
 
-/**
- * Landing-page teaser for the two prototypes. Each card is just a
- * preview tile that links to the dedicated /prototypes/<id> page,
- * where the actual prototype is rendered full-bleed in an iframe.
- * No GitHub URLs, no inline embedding — clicks lead to focused pages.
- */
-
-type Prototype = {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  href: string;
-};
-
-const PROTOTYPES: Prototype[] = [
-  {
-    id: 'terrain-3d',
-    title: 'סימולטור שטח תלת־ממדי',
-    tagline: 'ניווט וחקירה במודל גובה אינטראקטיבי',
-    description:
-      'פרוטוטייפ ראשוני לסביבת לימוד תלת־ממדית של שטח. מאפשר להסתובב, להזיז את זווית הצפייה ולחקור את התבליט מכל זווית — כדי לתרגל קריאת מורפולוגיה לפני יציאה בפועל לשטח.',
-    href: '/prototypes/terrain-3d',
-  },
-  {
-    id: 'terrain-overlay',
-    title: 'שכבות מידע על מפת שטח',
-    tagline: 'הלבשת שכבות גיאו־מידע על מפה',
-    description:
-      'פרוטוטייפ ראשוני להצגת שכבות מידע (טופוגרפיה, תשתיות, איומים) על גבי מפת בסיס. מדגים את הרעיון של ניתוח מרחבי דרך הצלבת מספר שכבות שקופות בו־זמנית.',
-    href: '/prototypes/terrain-overlay',
-  },
-];
+import { PUBLIC_PROTOTYPES } from '@/lib/prt-prototypes';
 
 export function PrototypesShowcase() {
   return (
@@ -43,19 +11,19 @@ export function PrototypesShowcase() {
     >
       <div className="mb-8 md:mb-10">
         <p className="section-eyebrow">פרוטוטיפים · בדיקת היתכנות</p>
-        <h2
+        <h1
           id="prototypes-heading"
           className="mt-1.5 font-display font-bold text-2xl md:text-4xl text-balance leading-tight"
         >
-          שני פרוטוטייפים ראשוניים לבדיקה
-        </h2>
+          בחרו פיתוח לבדיקה
+        </h1>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4 md:gap-6">
-        {PROTOTYPES.map((p) => (
+        {PUBLIC_PROTOTYPES.map((p) => (
           <Link
             key={p.id}
-            href={p.href}
+            href={`/prototypes/${p.id}/`}
             className="group surface-elevated rounded-2xl p-6 sm:p-8 flex flex-col transition-colors border border-border hover:border-accent"
           >
             <div className="inline-flex items-center gap-2 text-[11px] font-display font-semibold tracking-[0.2em] uppercase text-accent mb-2.5">

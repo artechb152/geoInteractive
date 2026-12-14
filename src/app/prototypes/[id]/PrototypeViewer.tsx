@@ -28,7 +28,7 @@ export function PrototypeViewer({ title, tagline, embedPath }: PrototypeViewerPr
   };
 
   return (
-    <div className="flex flex-col" style={{ height: 'calc(100vh - 3rem)' }}>
+    <div className="flex flex-col" style={{ height: 'calc(100vh - var(--header-h))' }}>
       {/* Header strip — orange eyebrow, title, back link, in the
           site's design language. */}
       <header className="shrink-0 bg-bg-elevated border-b border-brand">
@@ -50,10 +50,10 @@ export function PrototypeViewer({ title, tagline, embedPath }: PrototypeViewerPr
               {isFullscreen ? 'יציאה ממסך מלא' : 'מסך מלא'}
             </button>
             <Link
-              href="/#prototypes"
+              href="/prototypes/"
               className="inline-flex items-center px-4 py-2 rounded-md font-medium text-sm border border-accent/40 text-accent-hover hover:bg-accent/10 transition-colors"
             >
-              חזרה לעמוד הבית
+              חזרה לכל הפיתוחים
             </Link>
           </div>
         </div>

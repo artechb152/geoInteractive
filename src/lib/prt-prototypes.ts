@@ -53,3 +53,8 @@ export const PRT_PROTOTYPES: PrtPrototype[] = [
 export function getPrototype(id: string): PrtPrototype | undefined {
   return PRT_PROTOTYPES.find((p) => p.id === id);
 }
+
+// Keep new review-only entries private until explicitly listed here.
+export const PUBLIC_PROTOTYPES = PRT_PROTOTYPES.filter(({ id }) =>
+  ['terrain-3d', 'terrain-overlay', 'pyramid-3-levels', 'valley-crossing-3d'].includes(id),
+);
